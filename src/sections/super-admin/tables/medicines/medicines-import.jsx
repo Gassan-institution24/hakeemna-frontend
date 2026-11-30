@@ -65,17 +65,23 @@ export const MEDICINE_TEMPLATE_FIELDS = [
   'status',
 ];
 
-const ROW_COLUMNS = [
+const PRICE_FIELDS = [
+  'public_price_with_tax',
+  'hospital_price_with_tax',
+  'public_price',
+  'hospital_price',
+  'pharmacist_price',
+];
+
+// The preview shows every column the file has (that the import reads), in the file's order.
+const rowColumns = (recognised = []) => [
   { id: 'row', label: 'Excel row' },
   { id: 'action', label: 'Action' },
-  { id: 'trade_name', label: 'Trade name' },
-  { id: 'scientific_name', label: 'Scientific name' },
-  { id: 'concentration', label: 'Concentration' },
-  { id: 'packaging', label: 'Packaging' },
-  { id: 'Jordan_Sequence', label: 'Jordan sequence' },
-  { id: 'barcode', label: 'Barcode' },
-  { id: 'public_price', label: 'Public price', align: 'right', format: fmtMoney },
-  { id: 'Medical_Specialty_EN', label: 'Specialty' },
+  ...recognised.map((f) =>
+    PRICE_FIELDS.includes(f)
+      ? { id: f, label: f, align: 'right', format: fmtMoney }
+      : { id: f, label: f }
+  ),
 ];
 
 function downloadTemplate() {
@@ -208,7 +214,7 @@ export default function MedicinesImport({ onImported }) {
               trade name + concentration + packaging) updates it instead of adding a duplicate.
             </Typography>
 
-            <RowsTable rows={preview.rows} columns={ROW_COLUMNS} />
+            <RowsTable rows={preview.rows} columns={rowColumns(s.columns_recognised)} />
           </DialogContent>
         )}
         {busy && <LinearProgress />}

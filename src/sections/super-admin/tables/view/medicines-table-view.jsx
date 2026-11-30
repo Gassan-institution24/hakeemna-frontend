@@ -50,8 +50,8 @@ import CustomPopover from 'src/components/custom-popover';
 import TableDetailRow from '../medicines/table-details-row'; /// edit
 import MobileRow from '../../mobile-row';
 import TableDetailToolbar from '../table-details-toolbar';
-import MedicinesImport from '../medicines/medicines-import';
 import TableDetailFiltersResult from '../table-details-filters-result';
+import MedicinesImport, { MEDICINE_TEMPLATE_FIELDS } from '../medicines/medicines-import';
 
 // ----------------------------------------------------------------------
 
@@ -63,6 +63,11 @@ const TABLE_HEAD = [
   { id: 'status', label: 'Status' },
   { id: 'country', label: 'Country' },
   { id: 'ATCCODE', label: 'ATCCODE' },
+  { id: 'Jordan_Sequence', label: 'Jordan seq.' },
+  { id: 'Concentration_source', label: 'Concentration' },
+  { id: 'Rational_Dosage_Form', label: 'Dosage form' },
+  { id: 'Package', label: 'Package' },
+  { id: 'Medical_Specialty_EN', label: 'Specialty' },
   { id: '', width: 88 },
 ];
 
@@ -135,19 +140,26 @@ export default function MedicinesTableView() {
     content: () => componentRef.current,
   });
 
-  const handleDownload = () => {
-    const excelBody = medicinesData.reduce((acc, data) => {
-      acc.push({
-        code: data.code,
-        name: data.name_english,
-        category: data.category?.name_english,
-        symptoms: data.symptoms?.map((symptom, idx) => symptom?.name_english),
-      });
-      return acc;
-    }, []);
+  // Exports the whole medicines table with the import template's columns, so the file can be
+  // edited and imported back.
+  const handleDownload = async () => {
+    const { data: all } = await axiosInstance.get(endpoints.medicines.all, {
+      params: { rowsPerPage: 100000, page: 0, populate: 'country family side_effects' },
+    });
+    const nameOf = (v) => (v && typeof v === 'object' ? v.name_english || v.name_arabic || '' : '');
+    const excelBody = (all?.Medicines || []).map((m) =>
+      Object.fromEntries([
+        ['code', m.code],
+        ...MEDICINE_TEMPLATE_FIELDS.map((f) => {
+          if (f === 'country' || f === 'family') return [f, nameOf(m[f])];
+          if (f === 'side_effects') return [f, (m.side_effects || []).map(nameOf).join(', ')];
+          return [f, m[f] ?? ''];
+        }),
+      ])
+    );
     const wb = XLSX.utils.book_new();
     const ws = XLSX.utils.json_to_sheet(excelBody);
-    XLSX.utils.book_append_sheet(wb, ws, 'Sheet 1');
+    XLSX.utils.book_append_sheet(wb, ws, 'medicines');
     const excelBuffer = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
     const data = new Blob([excelBuffer], {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',

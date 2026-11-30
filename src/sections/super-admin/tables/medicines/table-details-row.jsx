@@ -34,6 +34,13 @@ export default function CountriesTableRow({
     status,
     country,
     ATCCODE,
+    Jordan_Sequence,
+    concentration,
+    Concentration_source,
+    Rational_Dosage_Form,
+    Package,
+    Medical_Specialty_EN,
+    Medical_Specialty_AR,
     barcode,
     // concentrations,
     agent,
@@ -105,6 +112,18 @@ export default function CountriesTableRow({
         {country?.name_english}
       </TableCell>
       <TableCell align="center">{ATCCODE}</TableCell>
+      <TableCell align="center">{Jordan_Sequence}</TableCell>
+      <TableCell align="center">{Concentration_source || concentration}</TableCell>
+      <TableCell align="center">{Rational_Dosage_Form}</TableCell>
+      <TableCell align="center">{Package || packaging}</TableCell>
+      <TableCell align="center">
+        {Medical_Specialty_EN}
+        {Medical_Specialty_AR && (
+          <Box component="span" sx={{ display: 'block', color: 'text.secondary', fontSize: 12 }}>
+            {Medical_Specialty_AR}
+          </Box>
+        )}
+      </TableCell>
 
       <TableCell align="right" sx={{ px: 1, whiteSpace: 'nowrap' }}>
         <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
