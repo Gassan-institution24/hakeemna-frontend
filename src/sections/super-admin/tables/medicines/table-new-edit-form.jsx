@@ -43,6 +43,7 @@ const EXTRA_FIELDS = [
   'Category_4',
   'Concentration_source',
   'pakage_for_unit',
+  'Specialty_Assignment_Basis',
 ];
 
 export default function CountriesNewEditForm({ currentSelected }) {

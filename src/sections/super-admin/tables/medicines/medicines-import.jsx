@@ -53,6 +53,7 @@ export const MEDICINE_TEMPLATE_FIELDS = [
   'Category_4',
   'Concentration_source',
   'pakage_for_unit',
+  'Specialty_Assignment_Basis',
   'public_price_with_tax',
   'hospital_price_with_tax',
   'public_price',
