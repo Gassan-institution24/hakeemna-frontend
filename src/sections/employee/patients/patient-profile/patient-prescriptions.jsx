@@ -15,6 +15,7 @@ import {
 } from '@mui/material';
 
 import { fDate } from 'src/utils/format-time';
+import { medicineLabel } from 'src/utils/medicine-label';
 import axiosInstance, { endpoints } from 'src/utils/axios';
 
 import { useGetPrescription } from 'src/api';
@@ -147,9 +148,7 @@ export default function PatientPrescriptions({ patient }) {
                         {medicines.map((medicine, index) => (
                           <TableRow key={medicine?._id || index}>
                             <TableCell>
-                              {[medicine?.medicines?.trade_name, medicine?.medicines?.concentration]
-                                .filter(Boolean)
-                                .join(' - ') || '-'}
+                              {medicineLabel(medicine?.medicines) || '-'}
                             </TableCell>
                             <TableCell>{medicine?.Frequency_per_day || '-'}</TableCell>
                             <TableCell>

@@ -29,6 +29,7 @@ import {
 import { useDebounce } from 'src/hooks/use-debounce';
 
 import axiosInstance, { endpoints } from 'src/utils/axios';
+import { medicineLabel, MEDICINE_LABEL_SELECT } from 'src/utils/medicine-label';
 
 import { useGetMedicines } from 'src/api';
 import { useAuthContext } from 'src/auth/hooks';
@@ -60,7 +61,7 @@ export default function PrescriptionUpload({ patient, refetch }) {
   const debouncedQuery = useDebounce(medSerach);
 
   const { medicinesData } = useGetMedicines({
-    select: 'trade_name concentration',
+    select: `${MEDICINE_LABEL_SELECT} scientific_name`,
     search: debouncedQuery,
   });
 
@@ -178,8 +179,7 @@ export default function PrescriptionUpload({ patient, refetch }) {
                   onChange={(event, newValue) =>
                     setValue(`drugs[${index}].medicines`, newValue?._id)
                   }
-                  // eslint-disable-next-line
-                  getOptionLabel={(option) => option.trade_name + ' ' + option.concentration || ''}
+                  getOptionLabel={(option) => medicineLabel(option)}
                   onBlur={() => setMedSerach()}
                   onInputChange={(event, newInputValue) => {
                     setMedSerach(newInputValue);
@@ -292,7 +292,7 @@ export default function PrescriptionUpload({ patient, refetch }) {
                   }}
                 >
                   <Typography variant="subtitle1" sx={{ mb: 2, fontWeight: 600 }}>
-                    {medInfo?.trade_name} {medInfo?.concentration}
+                    {medicineLabel(medInfo)}
                   </Typography>
 
                   <Divider sx={{ mb: 2 }} />

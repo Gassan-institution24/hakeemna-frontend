@@ -19,6 +19,7 @@ import { useDebounce } from 'src/hooks/use-debounce';
 
 import { fDate } from 'src/utils/format-time';
 import axiosInstance, { endpoints } from 'src/utils/axios';
+import { medicineLabel, MEDICINE_LABEL_SELECT } from 'src/utils/medicine-label';
 
 import { useGetMedicines } from 'src/api';
 import { useLocales, useTranslate } from 'src/locales';
@@ -37,7 +38,7 @@ export default function PrescriptionItem({ one, refetch }) {
   const debouncedQuery = useDebounce(medSerach);
 
   const { medicinesData } = useGetMedicines({
-    select: 'trade_name concentration',
+    select: `${MEDICINE_LABEL_SELECT} scientific_name`,
     search: debouncedQuery,
   });
 
@@ -130,8 +131,7 @@ export default function PrescriptionItem({ one, refetch }) {
                   onChange={(event, newValue) =>
                     setValue(`medicines[${index}].medicines`, newValue?._id)
                   }
-                  // eslint-disable-next-line
-                  getOptionLabel={(option) => option.trade_name + ' ' + option.concentration || ''}
+                  getOptionLabel={(option) => medicineLabel(option)}
                   onBlur={() => setMedSerach()}
                   onInputChange={(event, newInputValue) => {
                     setMedSerach(newInputValue);
@@ -219,7 +219,7 @@ export default function PrescriptionItem({ one, refetch }) {
             {one.medicines?.map((medicine, indx) => (
               <>
                 <Typography variant="body2">
-                  {medicine?.medicines?.trade_name} - {medicine?.medicines?.concentration}
+                  {medicineLabel(medicine?.medicines)}
                 </Typography>
                 <Typography variant="body2">{medicine?.Frequency_per_day}</Typography>
                 <Typography variant="body2">{fDate(medicine?.Start_time)}</Typography>
