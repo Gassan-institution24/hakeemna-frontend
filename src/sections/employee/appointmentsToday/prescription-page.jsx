@@ -24,8 +24,8 @@ import { useParams } from 'src/routes/hooks';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import axiosInstance from 'src/utils/axios';
-import { medicineLabel } from 'src/utils/medicine-label';
 import { fDateTime, fDateAndTime } from 'src/utils/format-time';
+import { medicineLabel, medicineDetailsLine } from 'src/utils/medicine-label';
 
 import { useLocales, useTranslate } from 'src/locales';
 import { useGetMedicines, useGePrescription } from 'src/api';
@@ -232,8 +232,11 @@ export default function PrescriptionPage() {
               }}
             >
               {/* Medicine Name */}
-              <Typography variant="h6" fontWeight={700} mb={2}>
-                {medicineLabel(item?.medicines)}
+              <Typography variant="h6" fontWeight={700}>
+                {item?.medicines?.trade_name}
+              </Typography>
+              <Typography variant="body2" color="text.secondary" mb={2}>
+                {medicineDetailsLine(item?.medicines, t)}
               </Typography>
 
               {/* Frequency */}

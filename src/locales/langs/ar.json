@@ -2365,5 +2365,9 @@
   "add all": "إضافة الكل",
   "medicines in this favorite": "دواء في هذه المفضلة",
   "no medicines found for this speciality": "لا توجد أدوية لهذا التخصص",
-  "frequency must be a number": "يجب أن يكون التكرار رقماً"
+  "frequency must be a number": "يجب أن يكون التكرار رقماً",
+  "concentration": "التركيز",
+  "dosage form": "الشكل الصيدلاني",
+  "unit": "الوحدة",
+  "package": "العبوة"
 }

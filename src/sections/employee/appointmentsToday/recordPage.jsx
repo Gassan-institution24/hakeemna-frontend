@@ -7,7 +7,7 @@ import { Button, Divider, Typography } from '@mui/material';
 import { useParams } from 'src/routes/hooks';
 
 import { fDateTime } from 'src/utils/format-time';
-import { medicineLabel } from 'src/utils/medicine-label';
+import { medicineDetailsLine } from 'src/utils/medicine-label';
 
 import { useTranslate } from 'src/locales';
 import { useGetMedRecord, useGetOneEntranceManagement } from 'src/api';
@@ -92,7 +92,10 @@ export default function RecordPage() {
                   <Box key={`drugsReport-${i}`}>
                     <Typography variant="h4">Prescription </Typography>
                     <Typography sx={{ color: 'gray' }}>
-                      {medicineLabel(drugsReport?.medicines)}
+                      {drugsReport?.medicines?.trade_name}
+                    </Typography>
+                    <Typography variant="caption" sx={{ color: 'gray' }}>
+                      {medicineDetailsLine(drugsReport?.medicines, t)}
                     </Typography>
                     <Typography sx={{ color: 'gray' }}>{drugsReport?.Frequency_per_day}</Typography>
                     <Typography sx={{ color: 'gray' }}>{drugsReport?.Num_days}</Typography>

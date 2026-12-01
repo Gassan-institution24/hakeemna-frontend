@@ -27,7 +27,11 @@ import { useRouter } from 'src/routes/hooks';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import axiosInstance, { endpoints } from 'src/utils/axios';
-import { medicineLabel, MEDICINE_LABEL_SELECT } from 'src/utils/medicine-label';
+import {
+  medicineLabel,
+  medicineDetailsLine,
+  MEDICINE_LABEL_SELECT,
+} from 'src/utils/medicine-label';
 
 import { useAuthContext } from 'src/auth/hooks';
 import { useLocales, useTranslate } from 'src/locales';
@@ -356,9 +360,12 @@ export default function Prescription({ Entrance }) {
         >
           <Box sx={{ flex: 1 }}>
             {info?.medicines?.map((medicineName, index) => (
-              <Typography key={index} variant="body2" color="text.secondary">
-                {medicineLabel(medicineName?.medicines)}
-              </Typography>
+              <Box key={index} sx={{ mb: 0.5 }}>
+                <Typography variant="subtitle2">{medicineName?.medicines?.trade_name}</Typography>
+                <Typography variant="caption" color="text.secondary">
+                  {medicineDetailsLine(medicineName?.medicines, t)}
+                </Typography>
+              </Box>
             ))}
           </Box>
 

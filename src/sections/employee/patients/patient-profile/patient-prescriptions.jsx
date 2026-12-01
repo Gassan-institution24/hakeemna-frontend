@@ -15,8 +15,8 @@ import {
 } from '@mui/material';
 
 import { fDate } from 'src/utils/format-time';
-import { medicineLabel } from 'src/utils/medicine-label';
 import axiosInstance, { endpoints } from 'src/utils/axios';
+import { MEDICINE_DETAILS } from 'src/utils/medicine-label';
 
 import { useGetPrescription } from 'src/api';
 import { useAuthContext } from 'src/auth/hooks';
@@ -134,10 +134,13 @@ export default function PatientPrescriptions({ patient }) {
                     a trade name wraps, and disappears when there is nothing in it. */}
                 {medicines.length > 0 && (
                   <Scrollbar>
-                    <Table size="small" sx={{ minWidth: 560 }}>
+                    <Table size="small" sx={{ minWidth: 900 }}>
                       <TableHead>
                         <TableRow>
                           <TableCell>{t('trade name')}</TableCell>
+                          {MEDICINE_DETAILS.map((d) => (
+                            <TableCell key={d.key}>{t(d.label)}</TableCell>
+                          ))}
                           <TableCell>{t('frequently')}</TableCell>
                           <TableCell>{t('start date')}</TableCell>
                           <TableCell>{t('end date')}</TableCell>
@@ -147,9 +150,10 @@ export default function PatientPrescriptions({ patient }) {
                       <TableBody>
                         {medicines.map((medicine, index) => (
                           <TableRow key={medicine?._id || index}>
-                            <TableCell>
-                              {medicineLabel(medicine?.medicines) || '-'}
-                            </TableCell>
+                            <TableCell>{medicine?.medicines?.trade_name || '-'}</TableCell>
+                            {MEDICINE_DETAILS.map((d) => (
+                              <TableCell key={d.key}>{d.get(medicine?.medicines) || '-'}</TableCell>
+                            ))}
                             <TableCell>{medicine?.Frequency_per_day || '-'}</TableCell>
                             <TableCell>
                               {medicine?.Start_time ? fDate(medicine.Start_time) : '-'}
