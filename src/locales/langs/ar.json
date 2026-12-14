@@ -2369,5 +2369,21 @@
   "concentration": "التركيز",
   "dosage form": "الشكل الصيدلاني",
   "unit": "الوحدة",
-  "package": "العبوة"
+  "package": "العبوة",
+  "confirm booking": "تأكيد الحجز",
+  "Confirm this is the right patient: check at least three details (name, mobile, ID, birth date).": "تأكد أنه المريض الصحيح: طابق ثلاث معلومات على الأقل (الاسم، الموبايل، الرقم الوطني، تاريخ الميلاد).",
+  "choose the appointment type, work shift and work group first": "اختر نوع الموعد والوردية ومجموعة العمل أولاً",
+  "enter the name in arabic or english": "أدخل الاسم بالعربية أو الإنجليزية",
+  "enter a valid mobile number": "أدخل رقم موبايل صحيح",
+  "showing the first 20 — type more of the name to narrow the list": "يتم عرض أول 20 نتيجة — اكتب المزيد من الاسم لتضييق البحث",
+  "change": "تغيير",
+  "search by name, mobile, ID number or patient code": "ابحث بالاسم أو الموبايل أو الرقم الوطني أو رمز المريض",
+  "type at least 2 letters of the name, or the mobile, ID number or patient code": "اكتب حرفين على الأقل من الاسم، أو رقم الموبايل أو الرقم الوطني أو رمز المريض",
+  "clinic patients": "مرضى العيادة",
+  "other hakeemna patients": "مرضى آخرون على حكيمنا",
+  "no patient matches": "لا يوجد مريض مطابق لـ",
+  "add as new patient": "إضافة كمريض جديد",
+  "back to search": "العودة للبحث",
+  "this mobile number already belongs to": "رقم الموبايل هذا مسجل باسم",
+  "book them instead, or continue if this is a different person": "احجز له بدلاً من ذلك، أو أكمل إذا كان شخصاً مختلفاً"
 }
