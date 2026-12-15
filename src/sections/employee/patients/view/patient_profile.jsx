@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { useParams } from 'react-router';
 
-import { Button } from '@mui/material';
+import { LoadingButton } from '@mui/lab';
+import { Button, Tooltip } from '@mui/material';
 
 import { paths } from 'src/routes/paths';
 
@@ -47,10 +48,19 @@ export default function PatientProfile() {
 
   const patientData = useMemo(() => mergeUsPatient(usPatientData), [usPatientData]);
 
-  const { isPatientOnline, handleCall, canCall } = usePatientVideoCall({
+  const { isPatientOnline, isStarting, handleCall, canCall } = usePatientVideoCall({
     usPatientData,
     patientData,
   });
+
+  // The banner's Online/Offline label follows the live status, like the call button beside it.
+  const bannerPatient = useMemo(
+    () =>
+      patientData?.patient?._id
+        ? { ...patientData, patient: { ...patientData.patient, online: isPatientOnline } }
+        : patientData,
+    [patientData, isPatientOnline]
+  );
 
   // Grouped so a doctor scans by intent: what they read to decide, what they
   // produce for the patient, then everything administrative.
@@ -177,14 +187,25 @@ export default function PatientProfile() {
   const bannerActions = (
     <>
       {canCall && (
-        <Button
-          sx={{ minWidth: 120 }}
-          variant="contained"
-          onClick={handleCall}
-          disabled={!isPatientOnline}
+        <Tooltip
+          title={isPatientOnline ? '' : t('The patient is offline, you can call when they are online')}
         >
-          {t('Call')}
-        </Button>
+          {/* A disabled button gets no hover, so the tooltip needs an element around it. */}
+          <span>
+            <LoadingButton
+              sx={{ minWidth: 140 }}
+              variant="contained"
+              color="success"
+              loading={isStarting}
+              loadingPosition="start"
+              onClick={handleCall}
+              disabled={!isPatientOnline}
+              startIcon={<Iconify icon="solar:videocamera-bold" />}
+            >
+              {t('Video call')}
+            </LoadingButton>
+          </span>
+        </Tooltip>
       )}
 
       <Button
@@ -200,7 +221,7 @@ export default function PatientProfile() {
 
   return (
     <PatientProfileShell
-      patient={patientData}
+      patient={bannerPatient}
       loading={loading}
       bannerActions={bannerActions}
       backTo={paths.employee.patients.all}

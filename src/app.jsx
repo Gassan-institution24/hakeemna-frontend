@@ -17,6 +17,7 @@ import { LocalizationProvider } from 'src/locales';
 import Router from 'src/routes/sections';
 import ThemeProvider from 'src/theme';
 import { CheckoutProvider } from './sections/unit-service/checkout/context';
+import CallDialog from './sections/user/call-dialog';
 import { CompaniesProvider } from './context/companiesContext';
 
 window.Buffer = Buffer;
@@ -111,6 +112,7 @@ export default function App() {
                         style={{ height: '100%', width: '100%', textTransform: 'capitalize' }}
                       >
                         <Router />
+                        <CallDialog />
                       </div>
                     </CheckoutProvider>
                   </SnackbarProvider>

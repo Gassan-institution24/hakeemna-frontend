@@ -1,7 +1,10 @@
 import io from 'socket.io-client';
 import { useRef, useState, useEffect, useCallback } from 'react';
 
+import { useTranslate } from 'src/locales';
 import { useAuthContext } from 'src/auth/hooks';
+
+import { useSnackbar } from 'src/components/snackbar';
 
 // ----------------------------------------------------------------------
 
@@ -20,7 +23,10 @@ import { useAuthContext } from 'src/auth/hooks';
  */
 export function usePatientVideoCall({ usPatientData, patientData }) {
   const { user } = useAuthContext();
+  const { t } = useTranslate();
+  const { enqueueSnackbar } = useSnackbar();
   const socketRef = useRef(null);
+  const [isStarting, setIsStarting] = useState(false);
 
   const patientUserId = patientData?.patient?._id;
 
@@ -48,6 +54,10 @@ export function usePatientVideoCall({ usPatientData, patientData }) {
   }, [patientUserId]);
 
   const handleCall = useCallback(async () => {
+    // Opened right on the click and pointed at the call once the room exists: browsers block a tab
+    // that is opened later, after waiting for the server.
+    const callTab = window.open('', '_blank');
+    setIsStarting(true);
     try {
       const uniqueRoom = `hakeemna-${Date.now()}`;
 
@@ -58,8 +68,7 @@ export function usePatientVideoCall({ usPatientData, patientData }) {
       });
 
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Failed to create room');
+        throw new Error(`Failed to create room (${response.status})`);
       }
 
       const data = await response.json();
@@ -79,16 +88,19 @@ export function usePatientVideoCall({ usPatientData, patientData }) {
         }),
       });
 
-      window.open(
-        `/video-call/${patientData?._id}?roomUrl=${encodeURIComponent(
-          roomUrl
-        )}&uniqueRoom=${uniqueRoom}&role=host`,
-        '_blank'
-      );
+      const callUrl = `/video-call/${patientData?._id}?roomUrl=${encodeURIComponent(
+        roomUrl
+      )}&uniqueRoom=${uniqueRoom}&role=host`;
+      if (callTab) callTab.location.replace(callUrl);
+      else window.location.assign(callUrl);
     } catch (error) {
       console.error('❌ handleCall error:', error);
+      callTab?.close();
+      enqueueSnackbar(t('Could not start the call, please try again'), { variant: 'error' });
+    } finally {
+      setIsStarting(false);
     }
-  }, [usPatientData, patientData, user]);
+  }, [usPatientData, patientData, user, enqueueSnackbar, t]);
 
-  return { isPatientOnline, handleCall, canCall: !!patientUserId };
+  return { isPatientOnline, isStarting, handleCall, canCall: !!patientUserId };
 }

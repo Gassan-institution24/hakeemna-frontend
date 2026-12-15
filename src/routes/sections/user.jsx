@@ -7,7 +7,6 @@ import ArrivalPage from 'src/pages/dashboard/user/arrival/arrival';
 
 import { LoadingScreen } from 'src/components/loading-screen';
 
-import CallDialog from '../../sections/user/call-dialog';
 // import TableCreatePage from 'src/pages/dashboard/tables/new';
 // import TableEditPage from 'src/pages/dashboard/tables/edit';
 
@@ -77,7 +76,6 @@ export const userRoutes = [
         <UserDashboardLayout>
           <Suspense fallback={<LoadingScreen />}>
             <Outlet />
-            <CallDialog />
           </Suspense>
         </UserDashboardLayout>
       </AuthGuard>
