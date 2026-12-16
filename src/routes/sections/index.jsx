@@ -15,6 +15,7 @@ import { unitServiceEmployeeDashboardRoutes } from './employee-dashboard';
 
 const HomePage = lazy(() => import('src/pages/home/home'));
 const CallingPage = lazy(() => import('src/pages/home/calling'));
+const JoinCallPage = lazy(() => import('src/pages/home/join-call'));
 const Page404 = lazy(() => import('src/pages/errors/404'));
 // const JwtLoginPage = lazy(() => import('src/pages/auth/login'));
 
@@ -35,6 +36,15 @@ export default function Router() {
     {
       path: '/call',
       element: <CallingPage />,
+    },
+    // Patient without an account: link from WhatsApp + access code
+    {
+      path: '/join/:token',
+      element: (
+        <Suspense fallback={<SplashScreen />}>
+          <JoinCallPage />
+        </Suspense>
+      ),
     },
  
     // {

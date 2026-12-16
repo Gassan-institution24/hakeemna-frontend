@@ -761,6 +761,9 @@ export const endpoints = {
   },
   videoCalls: {
     all: '/api/video-call',
+    // Patient without a Hakeemna account: private link + code by WhatsApp
+    invite: '/api/video-call/invite',
+    join: '/api/video-call/join',
   },
 
   tables: {

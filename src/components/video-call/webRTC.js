@@ -51,6 +51,10 @@ export default function WebRTCComponent() {
   const uniqueRoom = searchParams.get('uniqueRoom');
   const role = searchParams.get('role');
   const otherName = searchParams.get('with');
+  // Private rooms (patients without an account) need a Daily meeting token to get in.
+  const meetingToken = searchParams.get('token');
+  // Such a patient has no dashboard to go back to.
+  const isGuest = searchParams.get('guest') === '1';
   const valid = !!(roomUrl && userName && uniqueRoom);
 
   const containerRef = useRef(null);
@@ -128,7 +132,9 @@ export default function WebRTCComponent() {
       });
 
       callFrame.on('error', fail);
-      callFrame.join({ url: roomUrl }).catch(fail);
+      callFrame
+        .join(meetingToken ? { url: roomUrl, token: meetingToken } : { url: roomUrl })
+        .catch(fail);
     };
     start().catch(fail);
 
@@ -137,7 +143,7 @@ export default function WebRTCComponent() {
       socket.disconnect();
       if (callFrame) previousRoomClosed = callFrame.destroy().catch(() => {});
     };
-  }, [valid, roomUrl, userName, uniqueRoom, role]);
+  }, [valid, roomUrl, userName, uniqueRoom, role, meetingToken]);
 
   useEffect(() => {
     if (!startedAt || phase !== 'live') return undefined;
@@ -173,7 +179,7 @@ export default function WebRTCComponent() {
       onClick={() => {
         window.close();
         // Still here: the browser only closes tabs the site opened.
-        window.location.assign('/dashboard');
+        window.location.assign(isGuest ? '/' : '/dashboard');
       }}
       sx={{ color: 'common.white', borderColor: 'grey.500', borderRadius: 8, px: 4 }}
     >

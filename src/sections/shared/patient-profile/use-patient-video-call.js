@@ -102,5 +102,12 @@ export function usePatientVideoCall({ usPatientData, patientData }) {
     }
   }, [usPatientData, patientData, user, enqueueSnackbar, t]);
 
-  return { isPatientOnline, isStarting, handleCall, canCall: !!patientUserId };
+  return {
+    isPatientOnline,
+    isStarting,
+    handleCall,
+    canCall: !!patientUserId,
+    // No account to ring: the doctor sends a private link + code instead (GuestCallDialog).
+    canInvite: !patientUserId && !!usPatientData?._id,
+  };
 }

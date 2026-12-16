@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
 import { useParams } from 'react-router';
+import { useMemo, useState } from 'react';
 
 import { LoadingButton } from '@mui/lab';
 import { Button, Tooltip } from '@mui/material';
@@ -14,6 +14,7 @@ import Iconify from 'src/components/iconify';
 import PatientOverview from 'src/sections/shared/patient-profile/overview';
 import { mergeUsPatient } from 'src/sections/shared/patient-profile/utils';
 import PatientVisits from 'src/sections/shared/patient-profile/patient-visits';
+import GuestCallDialog from 'src/sections/shared/patient-profile/guest-call-dialog';
 import PatientProfileShell from 'src/sections/shared/patient-profile/patient-profile-shell';
 import { useProfileSection } from 'src/sections/shared/patient-profile/use-profile-section';
 import { usePatientVideoCall } from 'src/sections/shared/patient-profile/use-patient-video-call';
@@ -48,7 +49,8 @@ export default function PatientProfile() {
 
   const patientData = useMemo(() => mergeUsPatient(usPatientData), [usPatientData]);
 
-  const { isPatientOnline, isStarting, handleCall, canCall } = usePatientVideoCall({
+  const [guestCallOpen, setGuestCallOpen] = useState(false);
+  const { isPatientOnline, isStarting, handleCall, canCall, canInvite } = usePatientVideoCall({
     usPatientData,
     patientData,
   });
@@ -208,6 +210,18 @@ export default function PatientProfile() {
         </Tooltip>
       )}
 
+      {canInvite && (
+        <Button
+          sx={{ minWidth: 140 }}
+          variant="contained"
+          color="success"
+          onClick={() => setGuestCallOpen(true)}
+          startIcon={<Iconify icon="solar:videocamera-bold" />}
+        >
+          {t('Video call')}
+        </Button>
+      )}
+
       <Button
         variant={section === 'edit' ? 'contained' : 'outlined'}
         color="inherit"
@@ -231,6 +245,15 @@ export default function PatientProfile() {
       onChangeSection={setSection}
     >
       {renderSection()}
+
+      {canInvite && (
+        <GuestCallDialog
+          open={guestCallOpen}
+          onClose={() => setGuestCallOpen(false)}
+          patientId={usPatientData?._id}
+          defaultMobile={patientData?.mobile_num1 || patientData?.mobile_num2 || ''}
+        />
+      )}
     </PatientProfileShell>
   );
 }
