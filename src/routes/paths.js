@@ -13,6 +13,18 @@ const ROOTS = {
 // ----------------------------------------------------------------------
 
 export const paths = {
+  // Laboratory module. Keep in step with hakeemna-backend utils/lab/events.js -> LINKS.
+  lab: {
+    clinicOrders: `${ROOTS.DASHBOARD}/lab-orders`,
+    clinicOrder: (id) => `${ROOTS.DASHBOARD}/lab-orders/${id}`,
+    clinicLabs: `${ROOTS.DASHBOARD}/us/labs`,
+    portalOrders: `${ROOTS.DASHBOARD}/lab/orders`,
+    portalOrder: (id) => `${ROOTS.DASHBOARD}/lab/orders/${id}`,
+    myOrders: `${ROOTS.DASHBOARD}/user/lab-orders`,
+    myOrder: (id) => `${ROOTS.DASHBOARD}/user/lab-orders/${id}`,
+    partners: `${ROOTS.DASHBOARD}/lab-partners`,
+    partner: (id) => `${ROOTS.DASHBOARD}/lab-partners/${id}`,
+  },
   comingSoon: '/coming-soon',
   maintenance: '/maintenance',
   pricing: '/pricing',

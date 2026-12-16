@@ -537,6 +537,10 @@ const SuperAdminPermissionsEditPage = lazy(
   () => import('src/pages/super-admin/super-admin-permissions/SuperAdminPermissionsEdit')
 );
 
+// LAB PARTNERS
+const LabPartnersPage = lazy(() => import('src/pages/super-admin/lab-partners/list'));
+const LabPartnerDetailsPage = lazy(() => import('src/pages/super-admin/lab-partners/details'));
+
 export const dashboardRoutes = [
   {
     path: 'dashboard',
@@ -554,6 +558,13 @@ export const dashboardRoutes = [
     children: [
       // { element: <IndexPage />, index: true },
       // { path: '', element: < /> },
+      {
+        path: 'lab-partners',
+        children: [
+          { element: <LabPartnersPage />, index: true },
+          { path: ':id', element: <LabPartnerDetailsPage /> },
+        ],
+      },
       {
         path: 'ourcalender',
         element: (

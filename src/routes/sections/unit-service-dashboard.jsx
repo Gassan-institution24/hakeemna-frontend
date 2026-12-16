@@ -206,6 +206,9 @@ const HRSalaryPage = lazy(() => import('src/pages/unit-service/hr/salary'));
 const HREmployeeSalaryPage = lazy(() => import('src/pages/unit-service/hr/employee-salary'));
 const HREmployeePage = lazy(() => import('src/pages/unit-service/hr/employee'));
 
+// PARTNER LABS
+const ClinicLabsPage = lazy(() => import('src/pages/unit-service/lab/labs'));
+
 // const PatientInfoPage = lazy(() => import('src/pages/unit-service/patients/patient-profile'));
 // const PatientNewPage = lazy(() => import('src/pages/unit-service/patients/new-patient'));
 
@@ -226,6 +229,7 @@ export const unitServiceDashboardRoutes = [
       </AuthGuard>
     ),
     children: [
+      { path: 'labs', element: <ClinicLabsPage /> },
       {
         path: 'acl',
         element: (

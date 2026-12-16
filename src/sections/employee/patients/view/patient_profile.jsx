@@ -11,6 +11,7 @@ import { useGetOneUSPatient } from 'src/api';
 
 import Iconify from 'src/components/iconify';
 
+import PatientLabOrders from 'src/sections/lab/view/patient-lab-orders';
 import PatientOverview from 'src/sections/shared/patient-profile/overview';
 import { mergeUsPatient } from 'src/sections/shared/patient-profile/utils';
 import PatientVisits from 'src/sections/shared/patient-profile/patient-visits';
@@ -91,6 +92,7 @@ export default function PatientProfile() {
             label: t('Lab Results'),
             icon: 'solar:test-tube-bold-duotone',
           },
+          { value: 'lab_orders', label: t('Lab Orders'), icon: 'solar:test-tube-minimalistic-bold-duotone' },
           { value: 'radiology', label: t('Radiology'), icon: 'solar:bone-bold-duotone' },
         ],
       },
@@ -161,6 +163,13 @@ export default function PatientProfile() {
         return <PatientPrescriptions patient={usPatientData} />;
       case 'medical_analysis':
         return <PatientMedicalAnalyses patient={usPatientData} />;
+      case 'lab_orders':
+        return (
+          <PatientLabOrders
+            uspId={id}
+            patientName={patientData?.name_english || patientData?.name_arabic || ''}
+          />
+        );
       case 'radiology':
         return <PatientRadiology patient={usPatientData} />;
       case 'sick_leave':

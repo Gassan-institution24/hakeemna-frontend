@@ -66,6 +66,8 @@ const ProductCheckoutPage = lazy(() => import('src/pages/dashboard/user/products
 const OfferInfoPage = lazy(() => import('src/pages/dashboard/user/products/offer-info'));
 
 const Webrtc = lazy(() => import('src/pages/dashboard/user/webrtc'));
+const MyLabOrdersPage = lazy(() => import('src/pages/dashboard/user/lab-orders/list'));
+const MyLabOrderPage = lazy(() => import('src/pages/dashboard/user/lab-orders/details'));
 // ----------------------------------------------------------------------
 
 export const userRoutes = [
@@ -94,6 +96,8 @@ export const userRoutes = [
         children: [
           { element: <UserProfilePage />, index: true },
           { path: 'webrtc', element: <Webrtc /> },
+          { path: 'lab-orders', element: <MyLabOrdersPage /> },
+          { path: 'lab-orders/:id', element: <MyLabOrderPage /> },
           { path: 'profile/profile', element: <UserProfilePage /> },
           { path: 'Sidebar', element: <Sidebar /> },
           { path: 'oldmedicalreportsview/:id', element: <OldmedicalrepotView /> },

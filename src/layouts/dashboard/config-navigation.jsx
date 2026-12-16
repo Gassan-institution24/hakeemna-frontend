@@ -241,6 +241,11 @@ export function useNavData() {
             icon: <Iconify icon="iconamoon:profile-bold" />,
           },
           {
+            title: t('Partner labs'),
+            path: paths.lab.partners,
+            icon: <Iconify icon="solar:test-tube-bold-duotone" />,
+          },
+          {
             title: t('stakeholders'),
             path: paths.superadmin.stakeholders.root,
             icon: <Iconify icon="material-symbols:sell-sharp" />,
@@ -543,6 +548,17 @@ export function useNavData() {
         'data-test': 'us-nav-item-patients',
       },
       {
+        // Clinic admin or owner only (the API enforces the same rule).
+        show:
+          user?.role === 'admin' ||
+          user?.employee?.employee_engagements?.[user?.employee?.selected_engagement]?.is_owner ===
+            true,
+        title: t('Partner labs'),
+        path: paths.lab.clinicLabs,
+        icon: <Iconify icon="solar:test-tube-bold-duotone" />,
+        'data-test': 'us-nav-item-partner-labs',
+      },
+      {
         show: checkAcl('management_tables:read'),
         title: t('management tables'),
         path: paths.unitservice.tables.root,
@@ -753,6 +769,13 @@ export function useNavData() {
         'data-test': 'employee-nav-item-patients',
       },
       {
+        show: checkAccess('appointments:read', 'appointments'),
+        title: t('Lab Orders'),
+        path: paths.lab.clinicOrders,
+        icon: <Iconify icon="solar:test-tube-bold-duotone" />,
+        'data-test': 'employee-nav-item-lab-orders',
+      },
+      {
         show: false,
         title: t('my accounting'),
         path: paths.employee.accounting.root,
@@ -939,6 +962,11 @@ export function useNavData() {
             title: t('my appointments'),
             path: paths.dashboard.user.patientsappointments,
             icon: <Iconify icon="ph:calendar-duotone" />,
+          },
+          {
+            title: t('My lab tests'),
+            path: paths.lab.myOrders,
+            icon: <Iconify icon="solar:test-tube-bold-duotone" />,
           },
           // {
           //   title: t('emergency'),
@@ -1136,6 +1164,20 @@ export function useNavData() {
     }
     if (user?.role === 'stakeholder') {
       return stakeholderItems;
+    }
+    if (user?.role === 'lab') {
+      return [
+        {
+          subheader: t('Lab portal'),
+          items: [
+            {
+              title: t('Lab orders'),
+              path: paths.lab.portalOrders,
+              icon: <Iconify icon="solar:test-tube-bold-duotone" />,
+            },
+          ],
+        },
+      ];
     }
     return [...userItems];
   }, [t, user, router, checkAcl, checkAccess, employees_number, messages, isMedLab]);

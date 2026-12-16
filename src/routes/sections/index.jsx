@@ -8,6 +8,7 @@ import { SplashScreen } from 'src/components/loading-screen';
 import { authRoutes } from './auth';
 import { userRoutes } from './user';
 import { mainRoutes } from './main';
+import { labDashboardRoutes } from './lab-dashboard';
 import { dashboardRoutes } from './super-admin-dashboard';
 import { stakeholderDashboardRoutes } from './stakeholder-dashboard';
 import { unitServiceDashboardRoutes } from './unit-service-dashboard';
@@ -70,6 +71,9 @@ export default function Router() {
 
     // stakeholder dashboard routes
     ...stakeholderDashboardRoutes,
+
+    // partner-lab portal routes
+    ...labDashboardRoutes,
 
     // Main routes
     ...mainRoutes,

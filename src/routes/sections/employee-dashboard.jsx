@@ -168,6 +168,9 @@ const RadiologyEditPage = lazy(
 const RadiologyCreatePage = lazy(
   () => import('src/pages/employee/medical-services/radiology/radiology_create')
 );
+// LAB ORDERS
+const LabOrdersPage = lazy(() => import('src/pages/employee/lab-orders/list'));
+const LabOrderDetailsPage = lazy(() => import('src/pages/employee/lab-orders/details'));
 // ----------------------------------------------------------------------
 
 export const unitServiceEmployeeDashboardRoutes = [
@@ -187,6 +190,13 @@ export const unitServiceEmployeeDashboardRoutes = [
     children: [
       // { element: <IndexPage />, index: true },
       // { path: '', element: < /> },
+      {
+        path: 'lab-orders',
+        children: [
+          { element: <LabOrdersPage />, index: true },
+          { path: ':id', element: <LabOrderDetailsPage /> },
+        ],
+      },
       {
         path: 'documents/checklist',
         children: [

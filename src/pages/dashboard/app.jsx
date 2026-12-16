@@ -32,6 +32,8 @@ export default function OverviewAppPage() {
       router.push(paths.employee.calender);
     } else if (user.role === 'employee') {
       router.push(paths.employee.calender);
+    } else if (user.role === 'lab') {
+      router.replace(paths.lab.portalOrders);
     }
     loading.onFalse();
   }, [user.role, router, loading, user.superadmin_level]);
