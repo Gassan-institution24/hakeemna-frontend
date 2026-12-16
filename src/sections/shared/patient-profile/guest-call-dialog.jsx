@@ -25,7 +25,7 @@ import { useSnackbar } from 'src/components/snackbar';
 
 // ----------------------------------------------------------------------
 // Video call for a patient without a Hakeemna account: there is no account to ring, so they get a
-// private link and a code by WhatsApp, and the doctor waits for them in the room.
+// private link by WhatsApp, and the doctor waits for them in the room.
 
 export default function GuestCallDialog({ open, onClose, patientId, defaultMobile }) {
   const { t } = useTranslate();
@@ -76,9 +76,6 @@ export default function GuestCallDialog({ open, onClose, patientId, defaultMobil
     enqueueSnackbar(t('Copied'));
   };
 
-  const copyAll = () =>
-    copy(`${invite.link}\n${t('Access code')}: ${invite.code}`);
-
   return (
     <Dialog open={open} onClose={sending ? undefined : onClose} fullWidth maxWidth="xs">
       <DialogTitle>{t('Video call')}</DialogTitle>
@@ -88,7 +85,7 @@ export default function GuestCallDialog({ open, onClose, patientId, defaultMobil
           <Stack spacing={2} sx={{ pt: 1 }}>
             <Typography variant="body2" color="text.secondary">
               {t(
-                'This patient has no Hakeemna account. A private link and access code will be sent to them on WhatsApp.'
+                'This patient has no Hakeemna account. A private video call link will be sent to them on WhatsApp.'
               )}
             </Typography>
             <TextField
@@ -105,7 +102,7 @@ export default function GuestCallDialog({ open, onClose, patientId, defaultMobil
               <Alert severity="success">{t('The link was sent on WhatsApp')}</Alert>
             ) : (
               <Alert severity="warning">
-                {t('WhatsApp could not be sent. Copy the link and code and send them to the patient.')}
+                {t('WhatsApp could not be sent. Copy the link and send it to the patient.')}
               </Alert>
             )}
 
@@ -122,30 +119,6 @@ export default function GuestCallDialog({ open, onClose, patientId, defaultMobil
                 <Iconify icon="solar:copy-bold" />
               </IconButton>
             </Stack>
-
-            <Stack direction="row" alignItems="center" spacing={1}>
-              <TextField
-                label={t('Access code')}
-                value={invite.code}
-                size="small"
-                fullWidth
-                InputProps={{ readOnly: true }}
-                inputProps={{ dir: 'ltr', style: { letterSpacing: 4, fontWeight: 600 } }}
-              />
-              <IconButton onClick={() => copy(invite.code)} aria-label={t('Copy')}>
-                <Iconify icon="solar:copy-bold" />
-              </IconButton>
-            </Stack>
-
-            <Button
-              size="small"
-              color="inherit"
-              onClick={copyAll}
-              startIcon={<Iconify icon="solar:copy-bold" />}
-              sx={{ alignSelf: 'flex-start' }}
-            >
-              {t('Copy link and code')}
-            </Button>
           </Stack>
         )}
       </DialogContent>

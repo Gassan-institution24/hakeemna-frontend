@@ -2414,15 +2414,9 @@
   "check internet connection": "تحقق من اتصال الإنترنت",
   "Join the call": "انضم إلى المكالمة",
   "Send link": "إرسال الرابط",
-  "Access code": "رمز الدخول",
   "WhatsApp number": "رقم الواتساب",
-  "Copy link and code": "نسخ الرابط والرمز",
   "The link was sent on WhatsApp": "تم إرسال الرابط عبر واتساب",
-  "WhatsApp could not be sent. Copy the link and code and send them to the patient.": "تعذر الإرسال عبر واتساب. انسخ الرابط والرمز وأرسلهما إلى المريض.",
-  "This patient has no Hakeemna account. A private link and access code will be sent to them on WhatsApp.": "هذا المريض ليس لديه حساب في حكيمنا. سيتم إرسال رابط خاص ورمز دخول إليه عبر واتساب.",
-  "Enter the access code from your WhatsApp message to join the call.": "أدخل رمز الدخول الموجود في رسالة الواتساب للانضمام إلى المكالمة.",
-  "Wrong access code": "رمز الدخول غير صحيح",
-  "attempts left": "المحاولات المتبقية",
-  "Too many wrong codes. Ask the doctor to send a new link.": "تم إدخال رمز خاطئ عدة مرات. اطلب من الطبيب إرسال رابط جديد.",
-  "This link is invalid or has expired": "الرابط غير صالح أو منتهي الصلاحية"
+  "This link is invalid or has expired": "الرابط غير صالح أو منتهي الصلاحية",
+  "WhatsApp could not be sent. Copy the link and send it to the patient.": "تعذر الإرسال عبر واتساب. انسخ الرابط وأرسله إلى المريض.",
+  "This patient has no Hakeemna account. A private video call link will be sent to them on WhatsApp.": "هذا المريض ليس لديه حساب في حكيمنا. سيتم إرسال رابط خاص لمكالمة الفيديو إليه عبر واتساب."
 }
