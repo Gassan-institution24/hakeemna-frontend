@@ -40,6 +40,9 @@ import TableDetailRow from '../medical_analysis/medical_table'; /// edit
 
 import TableDetailToolbar from '../table-details-toolbar';
 import TableDetailFiltersResult from '../table-details-filters-result';
+import MedicalAnalysisImport, {
+  MEDICAL_ANALYSIS_FIELDS,
+} from '../medical_analysis/medical-analysis-import';
 
 // ----------------------------------------------------------------------
 
@@ -69,7 +72,7 @@ export default function MedicalAnalysisHome() {
   const ddlOpen = Boolean(ddlAnchorEl);
   const router = useRouter();
 
-  const { medicalAnalysisData, loading } = useGetMedicalAnalysis();
+  const { medicalAnalysisData, loading, refetch } = useGetMedicalAnalysis();
 
   const [filters, setFilters] = useState(defaultFilters);
 
@@ -94,15 +97,13 @@ export default function MedicalAnalysisHome() {
   });
 
   const handleDownload = () => {
-    const excelBody = dataFiltered.reduce((acc, data) => {
-      acc.push({
-        code: data.code,
-        name: data.name_english,
-        country: data.country?.name_english,
-        status: data.status,
-      });
-      return acc;
-    }, []);
+    // Same columns as the import template, so an export can be edited and imported back.
+    const excelBody = dataFiltered.map((data) =>
+      Object.fromEntries([
+        ['code', data.code],
+        ...MEDICAL_ANALYSIS_FIELDS.map((f) => [f, data[f] ?? '']),
+      ])
+    );
     const wb = XLSX.utils.book_new();
     const ws = XLSX.utils.json_to_sheet(excelBody);
     XLSX.utils.book_append_sheet(wb, ws, 'Sheet 1');
@@ -110,7 +111,7 @@ export default function MedicalAnalysisHome() {
     const data = new Blob([excelBuffer], {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     });
-    saveAs(data, 'ImagingTable.xlsx'); /// edit
+    saveAs(data, 'medical-analysis.xlsx');
   };
 
   const handleFilters = useCallback(
@@ -155,14 +156,17 @@ export default function MedicalAnalysisHome() {
           { name: 'medical analysis' },
         ]}
         action={
-          <Button
-            component={RouterLink}
-            href={paths.superadmin.tables.medicalAnalysis.new}
-            variant="contained"
-            startIcon={<Iconify icon="mingcute:add-line" />}
-          >
-            New medical analysis
-          </Button>
+          <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+            <MedicalAnalysisImport onImported={refetch} />
+            <Button
+              component={RouterLink}
+              href={paths.superadmin.tables.medicalAnalysis.new}
+              variant="contained"
+              startIcon={<Iconify icon="mingcute:add-line" />}
+            >
+              New medical analysis
+            </Button>
+          </Box>
         }
         sx={{
           mb: { xs: 3, md: 5 },
